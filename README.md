@@ -6,6 +6,18 @@ Apple ][+ daughter board for USB HID Joystick
 
 ## Hardware
 
+[View the schematic](hardware/a2-usb-joystick.svg) or [open the editable KiCad 10 project](hardware/a2-usb-joystick.kicad_pro).
+
+The schematic uses the Apple II+ 16-pin game socket. Nano A4 connects to `/STROBE` on socket pin 5. A5 is unconnected. Nano D8 (BTN3) connects to socket pin 9, which serves as PB3 on the Apple IIgs only. For the 3.3 V USB Host Mini shown in the photos, the drawing adds SN74LVC125A and SN74AHCT125 level shifters and shows four 100 nF bypass capacitors. Check that the Mini's USB VBUS pad is isolated from its 3.3 V rail before connecting VBUS to +5 V.
+
+### Reserved game-port signals
+
+The joystick uses `PDL0` and `PDL1` for its axes and `BTN0` and `BTN1` for its buttons. The remaining signals below are reserved for future use.
+
+- `PDL2` and `PDL3` are unconnected on the adapter.
+- `BTN2` and `BTN3` are wired outputs that the firmware holds low.
+- `ANN0` through `ANN3` and `/STROBE` are wired as Nano inputs. The current firmware leaves them idle.
+
 ### Bill of Materials
 
 - Arduino Nano

@@ -27,6 +27,9 @@ EEPROM or an unrecognized format uses the built-in settings until you save.
           v
 ```
 
+The adapter wires D8 (BTN3) to pin 9. Only the Apple IIgs uses that pin as PB3.
+The firmware currently maps USB button presses to BTN0 and BTN1 and holds BTN2 and BTN3 low.
+
 ### Arduino Nano
 
 ```

@@ -46,7 +46,7 @@
 #define PIN_A2_ANN1 A1
 #define PIN_A2_ANN2 A2
 #define PIN_A2_ANN3 A3
-#define PIN_A2_STROBE A5 // input
+#define PIN_A2_STROBE A4
 
 // USB host shield
 
@@ -85,7 +85,7 @@ void init_usb_host() {
   }
 
   if (!Hid.SetReportParser(0, &Joy)) {
-    LOG_LINE(F("SetReportParser!"));    
+    LOG_LINE(F("SetReportParser!"));
   }
 }
 
